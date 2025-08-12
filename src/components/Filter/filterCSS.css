@@ -1,0 +1,35 @@
+
+.responsive-card {
+  max-width: 300px;
+  min-width: 200px;
+}
+
+@media (max-width: 768px) {
+ 
+  div[style*="display: grid"] {
+    grid-template-columns: repeat(2, 155px) !important;
+    gap: 35px 0px !important;
+  }
+
+  .responsive-card {
+    max-width: 220px !important;
+    min-width: 180px !important;
+  }
+
+  .cart-container {
+    display: flex;
+    flex-direction: column !important;
+  }
+  .cart-container img {
+    order: 0;
+  }
+  .cart-container .cart-title {
+    order: 1;
+  }
+
+  .cart-buttons {
+    display: flex;
+    flex-direction: column !important;
+    gap: 8px;
+  }
+}
