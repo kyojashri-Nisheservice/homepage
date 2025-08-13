@@ -1,16 +1,6 @@
-
 import React, { useState, useEffect } from "react";
 import Cart from "../Cart/Cart";
 import { allCards, allFilters } from "./filterData";
-import {
-  containerStyle,
-  filtersWrapper,
-  filterButton,
-  moreButton,
-  headerWrapper,
-  cardGrid,
-  viewButton,
-} from "./filterStyles";
 import "./filterCSS.css";
 
 export default function Filter() {
@@ -35,11 +25,12 @@ export default function Filter() {
       : allCards.filter((card) => card.category === selectedCategory);
 
   const cardsToShow = filteredCards.slice(0, visibleCards);
-
+const title = "Apply for Official Documents Easily";
+const subtitle = "Skip the queues. Apply online for Passport, PAN & more.";
   return (
-    <div style={containerStyle}>
+    <div className="container">
       {/* Filters */}
-      <div style={filtersWrapper(windowWidth)}>
+      <div className={`filters-wrapper ${windowWidth <= 800 ? "mobile" : ""}`}>
         {displayedFilters.map((filter) => (
           <button
             key={filter.value}
@@ -47,7 +38,9 @@ export default function Filter() {
               setSelectedCategory(filter.value);
               setVisibleCards(6);
             }}
-            style={filterButton(selectedCategory === filter.value, windowWidth)}
+            className={`filter-button ${
+              selectedCategory === filter.value ? "selected" : ""
+            } ${windowWidth <= 768 ? "mobile" : ""}`}
           >
             {filter.icon}
             {filter.label}
@@ -55,60 +48,43 @@ export default function Filter() {
         ))}
         <button
           onClick={() => setShowMoreFilters(!showMoreFilters)}
-          style={moreButton(windowWidth)}
+          className={`more-button ${windowWidth <= 768 ? "mobile" : ""}`}
         >
           {showMoreFilters ? "- Less" : "+ More"}
         </button>
       </div>
 
       {/* Header */}
-      <div style={headerWrapper}>
-        <h4 style={{ margin: 0, color: "#1a1a40" }}>
-          Apply for Official Documents Easily
-        </h4>
-        <p
-          style={{
-            color: "#555",
-            marginTop: "12px",
-            fontSize: "16px",
-            fontWeight: "500",
-            lineHeight: "1.2",
-            textAlign: "center",
-            margin: "0 auto",
-            maxWidth: "100%",
-            whiteSpace: "wrap",
-          }}
-        >
-          Skip the queues. Apply online for Passport, PAN & more.
-        </p>
-      </div>
+     <div className={`header-wrapper ${windowWidth <= 768 ? "mobile" : ""}`}>
+  <h4 className={`main-title ${windowWidth <= 768 ? "mobile" : ""}`}>
+    {title}
+  </h4>
+  <p className={`subtitle ${windowWidth <= 768 ? "mobile" : ""}`}>
+    {subtitle}
+  </p>
+</div>
 
       {/* Cards */}
-      <div style={cardGrid}>
+      <div className={`card-grid ${windowWidth <= 768 ? "mobile" : ""}`}>
         {cardsToShow.map((card) => (
-          <div
-            key={card.id}
-            className="responsive-card"
-            style={{
-              justifySelf: "center",
-              transform: "scale(1)",
-              transformOrigin: "top center",
-            }}
-          >
+          <div key={card.id} className="responsive-card">
             <Cart {...card} />
           </div>
         ))}
       </div>
 
       {/* View More / View Less */}
-      <div style={{ textAlign: "center", marginTop: "30px" }}>
+      <div className="view-more-wrapper">
         {visibleCards < filteredCards.length ? (
-          <button style={{ ...viewButton, marginTop: "30px" }} onClick={() => setVisibleCards((prev) => prev + 6)}>
+          <button
+            className="view-button"
+            onClick={() => setVisibleCards((prev) => prev + 6)}
+          >
             View More
           </button>
         ) : (
           filteredCards.length > 6 && (
-            <button style={viewButton} onClick={() => setVisibleCards(6)}>
+            <button className="view-button" onClick={() => setVisibleCards(6)}>
               View Less
             </button>
           )

@@ -1,8 +1,8 @@
 import React from 'react';
 import Filter from './components/Filter/Filter';
 import Review from './components/Review/Review';
-import Cart from './components/Cart/Cart';
-
+//import Cart from './components/Cart/Cart';
+import "./index.css";
 const App = () => {
   const appStyle = {
     fontFamily: 'Arial, sans-serif',

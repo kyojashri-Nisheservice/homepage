@@ -28,7 +28,7 @@ export const allCards = [
     image: "/pancard.png",
     description:
       "Easily apply or update your PAN card online through verified steps.",
-    requiredDocs: ["Aadhar", "Photo", "Form 49A", "ID Proof","Address Proof"],
+    requiredDocs: ["Aadhar", "Photo", "Form 49A", "ID Proof"],
   },
   {
     id: 3,
